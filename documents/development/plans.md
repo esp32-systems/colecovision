@@ -17,7 +17,7 @@ The owner, 27th December 2026 : a ColecoVision, like the other emulators.
 - [x] Memory, ports, interrupts, picture : the console's title shows
 - [x] Controllers, menu, settings, `control.py`
 - [x] The Z80, sprites, sound and spinners tested
-- [ ] All the games in the TOSEC file run, and their pictures looked at
+- [x] All the games in the TOSEC file run, and their pictures looked at
 - [ ] Built for the board, with no warnings
 - [ ] The documents
 - [ ] On the board : its speed, a gamepad, a mouse (not to be done yet)

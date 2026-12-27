@@ -179,6 +179,19 @@ def Sprites():
     Check("From above the top",Pixel(p,110,0) == "d4524d" and Pixel(p,110,1) == "000000" and Pixel(p,210,15) != "000000" and Pixel(p,210,17) == "000000",
           str([ Pixel(p,110,0),Pixel(p,110,1),Pixel(p,210,15),Pixel(p,210,17) ]))
 
+def Masks():
+    def Program(c):                                                             # Graphics II, with R3's mask at its least : only 8 characters
+        Registers(c,{ 0:2,1:0x80,2:6,3:0x80,4:0,5:0x36,6:7,7:1 })
+        Put(c,0x1800,[ 8,9 ]);Put(c,0x1B00,[ 0xD0 ])
+        Put(c,0x0000,[ 0xFF ] * 8 + [ 0 ] * 8);Put(c,0x0040,[ 0 ] * 8 + [ 0xFF ] * 8);Put(c,0x2000,[ 0x64 ] * 16)
+        Registers(c,{ 1:0xC0 })
+    m,p,s,t = Run(Cartridge(Program))
+    Check("Graphics II : R3 masks the patterns as well",Pixel(p,3,3) == "d4524d" and Pixel(p,11,3) == "5455ed",Pixel(p,3,3) + " " + Pixel(p,11,3))
+    def Address(c):                                                             # $1234 is the address, then R7 = 1 makes it $0701
+        Put(c,0x1234,[]);Registers(c,{ 7:1 });c(0x3E,0x99,0xD3,0xBE)            # The byte goes there
+        Registers(c,{ 7:1 });c(0x3E,0x01,0xD3,0xBF,0x3E,0x07,0xD3,0xBF,0xDB,0xBE,0x32,0x00,0x70)
+    Check("Writing a register moves the address too",Run(Cartridge(Address))[0][0x7000] == 0x99)
+
 # *******************************************************************************************
 #
 #                                             The sound
@@ -240,12 +253,12 @@ def Controllers():
     Check("and the second's",all(Held("/" + k)[3] == 0x7F - v for k,v in sticks.items()))
     Check("The right button is with the keypad",Held("b") == b"\x3F\x7F\x7F\x7F")
 
-    interrupt = [ 0xF5,0xE5 ]                                                   # As the console's ROM does : bit 4 is which, bit 5 is right
+    interrupt = [ 0xF5,0xE5 ]                                                   # As the console's ROM does : bit 4 is which, bit 5 is left
     for port,at in ((0xFC,0x00),(0xFF,0x01)):
         interrupt += [ 0xDB,port,0x21,at,0x70,0xCB,0x67,0x20,0x07,0x34,0xCB,0x6F,0x20,0x02,0x35,0x35 ]
     interrupt += [ 0xE1,0xF1,0xFB,0xED,0x4D ]
     def Spin(c): c(0xD3,0xC0,0xED,0x56,0xFB)
-    for text,should in ((">>",(16,0)),("<",(248,0)),("/>",(0,8)),("/<<<",(0,232)),("<</>",(240,8))):
+    for text,should in ((">>",(240,0)),("<",(8,0)),("/>",(0,248)),("/<<<",(0,24)),("<</>",(16,248))):
         m = Run(Cartridge(Spin,interrupt = interrupt),"-press","10:" + text,frames = 30)[0]
         Check("The spinner turns : " + text,(m[0x7000],m[0x7001]) == should,str((m[0x7000],m[0x7001])))
 
@@ -270,6 +283,6 @@ def Cartridges():
     for name,data in (("of 40000 bytes",small + b"1" * 7232),("a ZIP that is damaged",b"PK\x03\x04" + b"1" * 1000),("empty",b"")):
         Check("It won't take one " + name,Run(data,ok = False)[0] is None)
 
-for part in (Memory,Frames,Sprites,Sound,Controllers,Cartridges): part()
+for part in (Memory,Frames,Sprites,Masks,Sound,Controllers,Cartridges): part()
 print("All of it is right" if wrong == 0 else "{0} are wrong".format(wrong))
 sys.exit(wrong != 0)

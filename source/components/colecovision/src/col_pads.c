@@ -97,7 +97,7 @@ void PADMouse(int across,int down,uint32_t buttons) {
     mouseHeld = buttons;
     const bool isRoller = mouse == MOUSE_ROLLER || (mouse == MOUSE_AUTOMATIC && cartridge.isRoller);
     parts[0] += across;PADTurn(0,parts[0] / MOUSE_STEP);parts[0] %= MOUSE_STEP;
-    if (isRoller) { parts[1] += down;PADTurn(1,parts[1] / MOUSE_STEP);parts[1] %= MOUSE_STEP; }
+    if (isRoller) { parts[1] -= down;PADTurn(1,parts[1] / MOUSE_STEP);parts[1] %= MOUSE_STEP; }
 }
 
 static void _MakeHalves(int n,uint32_t b) {
@@ -137,7 +137,7 @@ void KEEPINRAM(PADLine)(int line) {
         const int part = (line + n * STEP_LINES / 2) & (STEP_LINES - 1);
         if (!isStart && part == STEP_LINES / 2 && spinner[n] != 0x30) { spinner[n] = 0x30;Z80SetIRQ(false); }
         if (!isStart || part != 0 || waiting[n] == 0) continue;
-        spinner[n] = (waiting[n] > 0) ? 0x20 : 0x00;
+        spinner[n] = (waiting[n] > 0) ? 0x00 : 0x20;                                // (Turbo goes right with the count falling.)
         waiting[n] += (waiting[n] > 0) ? -1 : 1;
         Z80SetIRQ(true);
     }
