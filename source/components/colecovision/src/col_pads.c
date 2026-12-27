@@ -133,10 +133,10 @@ void PADReset(void) {
 }
 
 void KEEPINRAM(PADLine)(int line) {
-    for (int n = 0;n < PAD_PLAYERS;n++) {                                           // The second's steps are between the first's.
+    for (int isStart = 0;isStart < 2;isStart++) for (int n = 0;n < PAD_PLAYERS;n++) { // One ends as the other's starts, so ends are first.
         const int part = (line + n * STEP_LINES / 2) & (STEP_LINES - 1);
-        if (part == STEP_LINES / 2 && spinner[n] != 0x30) { spinner[n] = 0x30;Z80SetIRQ(false); }
-        if (part != 0 || waiting[n] == 0) continue;
+        if (!isStart && part == STEP_LINES / 2 && spinner[n] != 0x30) { spinner[n] = 0x30;Z80SetIRQ(false); }
+        if (!isStart || part != 0 || waiting[n] == 0) continue;
         spinner[n] = (waiting[n] > 0) ? 0x20 : 0x00;
         waiting[n] += (waiting[n] > 0) ? -1 : 1;
         Z80SetIRQ(true);
