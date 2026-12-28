@@ -18,8 +18,8 @@ The owner, 27th December 2026 : a ColecoVision, like the other emulators.
 - [x] Controllers, menu, settings, `control.py`
 - [x] The Z80, sprites, sound and spinners tested
 - [x] All the games in the TOSEC file run, and their pictures looked at
-- [ ] Built for the board, with no warnings
-- [ ] The documents
+- [x] Built for the board, with no warnings
+- [x] The documents
 - [ ] On the board : its speed, a gamepad, a mouse (not to be done yet)
 
 ## What is reused
@@ -34,3 +34,7 @@ Commits and licences are in [sources.md](sources.md). The framework is the share
 
 ## Put off till later
 
+- The Super Game Module : no game in the TOSEC file uses its ports.
+- MegaCarts of a real game : there were none to try.
+- Cartridges that save : Black Onyx's first three versions may stop at Sega's name for want of it, and do so in MAME too.
+- Whether the driving games' levels should be on player 1's keypad as well. It is as real for now.

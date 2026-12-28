@@ -80,7 +80,11 @@ bool MCHUpdate(void) {
     const uint64_t now = COMClockMicroseconds();
     const uint32_t frameTime = MCHFrameTime();
     bool draw = true;
-    const int speed = (isTurbo || MCHIsHurrying()) ? 0 : wanted;
+    static bool wasHurrying = false;                                                // The time is counted again after the title, or it waits
+    const bool isHurrying = MCHIsHurrying();                                        // for as long as was saved.
+    if (wasHurrying && !isHurrying) _StartAgain();
+    wasHurrying = isHurrying;
+    const int speed = (isTurbo || isHurrying) ? 0 : wanted;
     if (speed != 0) {
         uint64_t due = startTime + (MCHClock() - startClock) * 1000000 / MCH_CLOCK / speed;
         if (now < due) return false;
