@@ -1,6 +1,6 @@
 # What was tried
 
-28th December 2026, on the PC. **Nothing has been tried on the board**, though it is built for it with no warnings.
+28th December 2026. What is below was on the PC. On the board, its owner tried it with some games and passed it.
 
 ## The tests
 
