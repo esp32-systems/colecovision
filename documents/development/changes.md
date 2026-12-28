@@ -1,6 +1,6 @@
 # Changes
 
-## Not released yet
+## 28th December 2026 : version 1.2
 
 - **On the SD card, everything is in `/colecovision`** : the ROMs in `/colecovision/system`, which were in `/roms`. Move yours, or it won't find them.
 - **The network code follows a page that has moved on the PC too**, as it does on the board. Nothing here opens pages yet.
