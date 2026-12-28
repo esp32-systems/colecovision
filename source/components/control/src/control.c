@@ -29,16 +29,18 @@
 //      DELETE <file>               Delete a file, or an empty directory
 //      RENAME <old> <new>
 //      MKDIR <dir>
-//      REGS                        OK <a> <x> <y> <s> <p> <pc>
-//      SETREG <reg> <value>        A X Y S P PC
+//      REGS                        OK <af> <bc> <de> <hl> <ix> <iy> <sp> <pc> <af'> <bc'> <de'> <hl'> <i> <r> <im> <iff>
+//      SETREG <reg> <value>        By those names, but not R, IM or IFF
 //      PEEK <address> <n>          OK <data> : up to 4096 bytes, as the processor sees them now
 //      POKE <address> <data>
 //      RESET [1]                   Turn it off and on, or press its reset button
-//      JOYSTICK <n> <bits>         Hold a pad's buttons, 0 to 3 : 1 A, 2 B, 4 select, 8 start, 10 up, 20 down, 40 left, 80 right
-//      GUN <x> <y> <pulled>        Point the light gun at a pixel (of 256 x 240), and pull the trigger or not
-//      PEEKPPU <address> <n>       As PEEK, of the picture chip's memory. PEEKOAM : of its sprites'
-//      REGION [<n>]                OK <n> <what it is> : 0 NTSC, 1 PAL, 2 Dendy, 3 as the cartridge says
-//      CART [<name>]               OK <mapper> <name> : what cartridge is in, or put one in, or - for none, and restart
+//      JOYSTICK <n> <bits>         Hold a controller's buttons, 0 or 1 : PAD_xxx in col_module.h
+//      SPIN <n> <steps> <back>     Turn a controller's spinner, 28 steps (hex) at most. <back> is 1 for left
+//      PEEKVRAM <address> <n>      As PEEK and POKE, of the picture chip's memory
+//      POKEVRAM <address> <data>
+//      VREGS                       OK <8 registers> <status> <address> : the picture chip's
+//      HZ50 [<n>]                  OK <n> : 1 for a European one
+//      CART [<name>]               OK <banks> <name> : what cartridge is in, or put one in, or - for none, and restart
 //      PAUSE, RESUME               Stop and start it
 //      RUN <frames>                Run that many frames, then pause
 //      TURBO [<n>]                 OK <n> : 0 or 1

@@ -125,7 +125,8 @@ static void _Gamepad(int n) {
     const uint32_t stick = ((x < -DEAD) ? PAD_LEFT : 0) | ((x > DEAD) ? PAD_RIGHT : 0) | ((y < -DEAD) ? PAD_UP : 0) | ((y > DEAD) ? PAD_DOWN : 0);
     if (p->buttons & SHOULDERS) { PADSetGamepad(n,_Keypad(n,stick,(p->buttons & CHOOSE) != 0));return; }
     PADShowKeypad(n,0);
-    PADSetGamepad(n,stick | ((p->buttons & HIDPAD_A) ? PAD_FIRE : 0) | ((p->buttons & HIDPAD_B) ? PAD_FIRE2 : 0) | ((p->buttons & HIDPAD_X) ? PAD_PURPLE : 0) |
+    PADSetGamepad(n,stick | ((p->buttons & HIDPAD_A) ? PAD_FIRE : 0) | ((p->buttons & HIDPAD_B) ? PAD_FIRE2 : 0) |
+                  ((p->buttons & HIDPAD_X) ? PAD_PURPLE : 0) |
                   ((p->buttons & HIDPAD_Y) ? PAD_BLUE : 0) | ((p->buttons & HIDPAD_MENU) ? PAD_KEY(1) : 0) | ((p->buttons & HIDPAD_VIEW) ? PAD_KEY(PAD_STAR) : 0));
     const uint32_t frame = MCHGetStatistics()->frames;
     if (frame == lastFrame[n]) return;                                              // The spinner turns so far each frame
