@@ -20,7 +20,7 @@ The owner, 27th December 2026 : a ColecoVision, like the other emulators.
 - [x] All the games in the TOSEC file run, and their pictures looked at
 - [x] Built for the board, with no warnings
 - [x] The documents
-- [ ] On the board : its speed, a gamepad, a mouse (not to be done yet)
+- [x] On the board, on 28th December 2026 : full speed, with 31% of core 0 used by Donkey Kong. The owner tried it, and passed it
 
 ## What is reused
 
