@@ -7,7 +7,7 @@
 | Name | `313_10031-4005_73108a.u2` |
 | CRC-32 | `3AA93EF3` |
 | SHA-256 | `990bf1956f10207d8781b619eb74f89b00d921c8d45c95c334c16c8cceca09ad` |
-| On the board's SD card | `/roms/colecovision` |
+| On the board's SD card | `/colecovision/system` |
 | On a PC | The same on its storage, or `build/roms/colecovision` |
 
 `python3 source/scripts/getroms.py <directory or .zip>` finds it in files that you have, whatever it is called, and puts it in `build/roms/colecovision`. Then `control.py roms` sends it to the board. If it isn't there the emulator says so, and waits for it.

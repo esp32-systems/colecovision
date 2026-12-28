@@ -28,7 +28,7 @@ If you build it yourself, the file is `source/colecovision/build/board/p4/firmwa
 
 ### The ROM, and games
 
-Put the board's SD card in your PC. Make a folder `roms` on it, and `colecovision` in that, and copy the ROM there as `313_10031-4005_73108a.u2`. Make another folder `colecovision`, not in `roms`, and copy games (`.col`, `.rom`, `.bin`, or `.zip` files with one in each) there. Put the card back in the board and restart it. It shows a list of them.
+Put the board's SD card in your PC. Make a folder `colecovision` on it, and `system` in that, and copy the ROM there as `313_10031-4005_73108a.u2`. Copy games (`.col`, `.rom`, `.bin`, or `.zip` files with one in each) to `colecovision` itself. Put the card back in the board and restart it. It shows a list of them.
 
 ### If it doesn't work
 
