@@ -81,8 +81,8 @@ def Put(c,address,data):                                                        
 def Run(cartridge,*options,frames = 60,name = "test.col",ok = True):
     """Run it, and what it left : the Z80's memory, the picture as 1280 x 720 of 3 bytes, the samples, and what it said."""
     with tempfile.TemporaryDirectory() as d:
-        os.makedirs(d + "/colecovision/system")
-        with open(d + "/colecovision/system/313_10031-4005_73108a.u2","wb") as h: h.write(ROM())
+        os.makedirs(d + "/systems/roms/colecovision")
+        with open(d + "/systems/roms/colecovision/313_10031-4005_73108a.u2","wb") as h: h.write(ROM())
         with open(os.path.join(d,name),"wb") as h: h.write(cartridge)
         r = subprocess.run([ PROGRAM,"-storage",d,"-headless","-speed","0","-frames",str(frames),"-load",os.path.join(d,name),"-dump",d + "/m",
                              "-screenshot",d + "/p","-samples",d + "/s","-shape","0" ] + list(options),capture_output = True,text = True,timeout = 60)

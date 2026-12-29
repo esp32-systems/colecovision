@@ -94,7 +94,7 @@ jobs:
         shell: bash
         run: |
           cd colecovision && ./colecovision.exe --help
-          mkdir -p card/colecovision/system && head -c 8192 /dev/zero >card/colecovision/system/313_10031-4005_73108a.u2
+          mkdir -p card/systems/roms/colecovision && head -c 8192 /dev/zero >card/systems/roms/colecovision/313_10031-4005_73108a.u2
           ./colecovision.exe -storage card -headless -speed 0 -frames 100 -dump dump.bin && test "$(wc -c <dump.bin)" = 65536
 
   board:

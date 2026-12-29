@@ -13,7 +13,7 @@
 #       python3 getroms.py <directory or .zip> [...]
 #
 #       The ROM is looked for in what you have, and in zip files, by its SHA-256, whatever it is called. It is put in
-#       build/roms/colecovision with its right name, where the PC's emulator looks as well as in /colecovision/system on its
+#       build/roms/colecovision with its right name, where the PC's emulator looks as well as in /systems/roms/colecovision on its
 #       storage. "control.py roms" sends it from there to the SD card. Nothing is downloaded : it is Coleco's. See
 #       documents/roms.md. The one without the title's wait, and others that people have altered, aren't taken.
 #
