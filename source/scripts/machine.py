@@ -30,7 +30,7 @@ JOYSTICK.update({ str(n):0x100 << n for n in range(10) })
 JOYSTICK.update({ "star":0x100 << 10,"hash":0x100 << 11 })
 PLAYERS = { "p1":"0","p2":"1" }                                                 # (1 and 2 are keys of the keypad.)
 MEMORIES = { "vram":("PEEKVRAM","POKEVRAM","the video chip's 16K") }
-START_DIRECTORY = "/colecovision"
+START_DIRECTORY = "/software/colecovision"
 RATES = [ "60","50" ]
 
 @Command("cart [name | -]","what cartridge is in, or change it","media",(0,1))

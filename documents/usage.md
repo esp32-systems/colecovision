@@ -27,7 +27,7 @@ It needs a C compiler, CMake, SDL3, and the console's ROM : [roms.md](roms.md). 
 
 ## Starting a game
 
-A game is a `.col`, `.rom` or `.bin` file, or a `.zip` with one in it. On the board's SD card, put them in `/colecovision`. On a PC, they can be anywhere below the directory that it is started from, which is its "SD card".
+A game is a `.col`, `.rom` or `.bin` file, or a `.zip` with one in it. On the board's SD card, put them in `/software/colecovision`. On a PC, they can be anywhere below the directory that it is started from, which is its "SD card".
 
 If there isn't one in, it shows a list to choose from. After that Print Screen opens the menu, and "Cartridge" has the same list. A letter goes to the next name that starts with it. The game that was in is there again the next time.
 
@@ -73,7 +73,7 @@ The mouse is used by itself in the games that can use it, and is a ball in Slith
 
 ## The menu
 
-Arrow keys move and change, and Return chooses. What you choose is kept in `colecovision.cfg`, which is in `/colecovision` on the board.
+Arrow keys move and change, and Return chooses. What you choose is kept in `colecovision.cfg`, which is in `/software/colecovision` on the board.
 
 - **Television** : American, 60 pictures a second, or European, 50. Nearly all games were made for 60, and are slower at 50.
 - **Console's title** : "Quick" hurries through the 12 seconds.
