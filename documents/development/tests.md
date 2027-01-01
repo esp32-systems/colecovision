@@ -11,7 +11,7 @@
 - Files : MegaCarts, `.zip`, each kind of name, and rubbish.
 - Gamepads, the keypad at the side, and the mouse (`gamepad.c`).
 
-`make -C source/components/z80/test` checks how long 63 instructions take, and the interrupts. `make -C source/components/z80/test zex` runs ZEXDOC, if it is `disks/z80/zexdoc.com`, in 10 seconds.
+`make -C source/shared/parts/z80-msx/test` checks how long 63 instructions take, and the interrupts. `make -C source/shared/parts/z80-msx/test zex` runs ZEXDOC, if it is `disks/z80/zexdoc.com`, in 10 seconds.
 
 ## Trying a game
 

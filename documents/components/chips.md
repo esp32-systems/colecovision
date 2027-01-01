@@ -2,7 +2,7 @@
 
 ## `z80`
 
-The Genesis's, made by `source/scripts/z80gen.py`. Every opcode, documented or not. `z80_execute.h` is included by the machine, which says how to read, write and use ports. Here each opcode fetched costs a cycle more, as the ColecoVision waits then : a prefix is one too. `z80/debugger` is its part of the debugger.
+The Genesis's and the MSX's, in `source/shared/parts/z80-msx`. Every opcode, documented or not. `z80_execute.h` is included by the machine, which says how to read, write and use ports. Here each opcode fetched costs a cycle more, as the ColecoVision waits then : a prefix is one too. `z80/debugger` is its part of the debugger.
 
 ## `tms9918`
 

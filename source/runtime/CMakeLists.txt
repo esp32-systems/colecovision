@@ -65,8 +65,8 @@ if (NOT EXISTS ${SHARED_DIR}/common)
 endif()
 
 include_directories(${LIBDIR}/include)
-foreach(part common display usb keyboard hid sound storage network roms z80 tms9918 sn76489 archive colecovision control)
-    if (EXISTS ${LIBDIR}/${part})
+foreach(part common display usb keyboard hid sound storage network roms z80-msx tms9918 sn76489 archive colecovision control)
+    if (EXISTS ${LIBDIR}/${part}/src)
         include_directories(${LIBDIR}/${part}/include)
     elseif (EXISTS ${SHARED_DIR}/${part})
         include_directories(${SHARED_DIR}/${part}/include)
@@ -122,12 +122,12 @@ file(GLOB_RECURSE SHARED_LIB
     "${SHARED_DIR}/keyboard/src/*.c"
     "${SHARED_DIR}/hid/src/*.c"
     "${LIBDIR}/colecovision/src/*.c"
-    "${LIBDIR}/tms9918/src/*.c"
+    "${PARTS_DIR}/tms9918/src/*.c"
     "${LIBDIR}/sn76489/src/*.c"
     "${SHARED_DIR}/roms/src/*.c"
-    "${LIBDIR}/archive/src/*.c"
+    "${SHARED_DIR}/archive/src/*.c"
     "${LIBDIR}/control/src/*.c"
-    "${LIBDIR}/z80/src/*.c"
+    "${PARTS_DIR}/z80-msx/src/*.c"
     "${SHARED_DIR}/network/src/network.c")
 if (CPU_DEBUGGER)
     file(GLOB debugger_sources "${LIBDIR}/z80/debugger/*.c")
