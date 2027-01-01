@@ -30,7 +30,7 @@ It needs a C compiler, CMake, SDL3, and the console's ROM : [roms.md](roms.md). 
 
 A game is a `.col`, `.rom` or `.bin` file, or a `.zip` with one in it. On the board's SD card, put them in `/software/colecovision`. On a PC, they can be anywhere below the directory that it is started from, which is its "SD card".
 
-If there isn't one in, it shows a list to choose from. After that Print Screen opens the menu, and "Cartridge" has the same list. A letter goes to the next name that starts with it. The game that was in is there again the next time.
+If there isn't one in, it shows a list to choose from. After that Ctrl-F11 opens the menu, and "Cartridge" has the same list. A letter goes to the next name that starts with it. The game that was in is there again the next time.
 
 **Then wait 12 seconds, and press 1.** The console shows its title for that long, and most games then ask which level, on the keypad. "Console's title" in the menu can hurry it. After a game, `*` usually plays it again, and `#` goes back to the levels. In some, `*` is a pause, which makes the picture black.
 
@@ -66,7 +66,7 @@ The mouse is used by itself in the games that can use it, and is a ball in Slith
 
 | | |
 | --- | --- |
-| Print Screen | The menu |
+| Ctrl-F11 | The menu |
 | Scroll Lock | The debugger |
 | Ctrl-Escape | Turn it off and on |
 | Ctrl-F1 | Its reset button |
@@ -109,7 +109,7 @@ Page 0 of F3 is the picture chip's memory.
 
 ## Controlling it from the PC
 
-`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts games, presses buttons, turns the spinner, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. In the Windows and Linux downloads it is beside the emulator, as `control.py`, and needs Python 3. It copies files, starts games, presses buttons, turns the spinner, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
 
 ## The launcher
 
